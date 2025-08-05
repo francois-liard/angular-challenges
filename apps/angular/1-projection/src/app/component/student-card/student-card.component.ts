@@ -15,6 +15,7 @@ import { CardComponent } from '../../ui/card/card.component';
     <app-card
       [list]="students()"
       [type]="cardType"
+      [illustration]="'assets/img/student.webp'"
       customClass="bg-light-green" />
   `,
   styles: [

@@ -10,6 +10,7 @@ import { CardComponent } from '../../ui/card/card.component';
     <app-card
       [list]="teachers()"
       [type]="cardType"
+      [illustration]="'assets/img/teacher.png'"
       customClass="bg-light-red"></app-card>
   `,
   styles: [
