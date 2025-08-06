@@ -1,17 +1,35 @@
+import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { Todo } from './todo/interface.todo';
 import { TodoService } from './todo/service.todo';
 
 @Component({
-  imports: [],
+  imports: [CommonModule],
   selector: 'app-root',
   template: `
-    @for (todo of todos; track todo.id) {
-      {{ todo.title }}
-      <button (click)="update(todo)">Update</button>
-    }
+    <div class="flex flex-col gap-2 p-4">
+      <h1 class="text-2xl font-bold">Todo List</h1>
+      <div class="flex flex-col gap-2">
+        @for (todo of todos; track todo.id) {
+          <div [className]="todo.completed ? 'completed' : ''">
+            <span>{{ todo.title }}</span>
+            <button (click)="update(todo)">Update</button>
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="update(todo)" />
+          </div>
+        }
+      </div>
+    </div>
   `,
-  styles: [],
+  styles: [
+    `
+      .completed {
+        text-decoration: line-through;
+      }
+    `,
+  ],
 })
 export class AppComponent implements OnInit {
   private todoService = inject(TodoService);
