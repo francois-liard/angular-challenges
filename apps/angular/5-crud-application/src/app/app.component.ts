@@ -1,7 +1,6 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
-import { randText } from '@ngneat/falso';
 import { Todo } from './todo/interface.todo';
+import { TodoService } from './todo/service.todo';
 
 @Component({
   imports: [],
@@ -15,36 +14,21 @@ import { Todo } from './todo/interface.todo';
   styles: [],
 })
 export class AppComponent implements OnInit {
-  private http = inject(HttpClient);
+  private todoService = inject(TodoService);
 
   todos!: Todo[];
 
   ngOnInit(): void {
-    this.http
-      .get<Todo[]>('https://jsonplaceholder.typicode.com/todos')
-      .subscribe((todos) => {
-        this.todos = todos;
-      });
+    this.todoService.getTodos().subscribe((todos) => {
+      this.todos = todos;
+    });
   }
 
   update(todo: Todo) {
-    this.http
-      .put<Todo>(
-        `https://jsonplaceholder.typicode.com/todos/${todo.id}`,
-        JSON.stringify({
-          todo: todo.id,
-          title: randText(),
-          body: todo.body,
-          userId: todo.userId,
-        }),
-        {
-          headers: {
-            'Content-type': 'application/json; charset=UTF-8',
-          },
-        },
-      )
-      .subscribe((todoUpdated: Todo) => {
-        this.todos[todoUpdated.id - 1] = todoUpdated;
-      });
+    this.todoService.updateTodo(todo).subscribe((todoUpdated) => {
+      this.todos = this.todos.map((t) =>
+        t.id === todoUpdated.id ? todoUpdated : t,
+      );
+    });
   }
 }
