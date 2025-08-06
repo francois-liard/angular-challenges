@@ -18,6 +18,7 @@ import { TodoService } from './todo/service.todo';
               type="checkbox"
               [checked]="todo.completed"
               (change)="update(todo)" />
+            <button (click)="delete(todo)">Delete</button>
           </div>
         }
       </div>
@@ -47,6 +48,12 @@ export class AppComponent implements OnInit {
       this.todos = this.todos.map((t) =>
         t.id === todoUpdated.id ? todoUpdated : t,
       );
+    });
+  }
+
+  delete(todo: Todo) {
+    this.todoService.deleteTodo(todo).subscribe(() => {
+      this.todos = this.todos.filter((t) => t.id !== todo.id);
     });
   }
 }

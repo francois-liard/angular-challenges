@@ -31,4 +31,8 @@ export class TodoService {
       },
     );
   }
+
+  deleteTodo(todo: Todo): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${todo.id}`);
+  }
 }
